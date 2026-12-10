@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **`memory-search` reads the source behind detail answers.** Rule 4 is now "summaries to
+  find, sources to answer": when the answer is a version, date, status, reason, condition,
+  list or setting, the skill opens the episode behind the best two or three facts
+  (`get_episode`) and answers from its text. New rule 8 makes a search cover every part of
+  the question and prefer the newest source when results disagree. Rung 2 gains an anchored,
+  paged procedure for set questions, and citations come from the episode's
+  `source_description`.
+
 ## [3.3.0] - 2026-11-26
 
 Plugin versions: gutt-pro 3.3.0, gutt-vaults 0.4.0. gutt-developer, gutt-product and gutt-mentor

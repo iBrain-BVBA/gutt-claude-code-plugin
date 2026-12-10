@@ -154,7 +154,7 @@ approved text, once.
 
 ## References
 
-- Search ladder, relevance gate, summary-first reads: `memory-search`
+- Search ladder, relevance gate, summary-then-source reads: `memory-search`
   (gutt-pro) — its `references/tools.md` holds the per-tool contracts.
 - Relationship walking and edge-currency checks: `graph-traversal`.
 - Durable captures out of a research session: `memory-capture`.
