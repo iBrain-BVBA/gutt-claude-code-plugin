@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-10
+
+Plugin versions: gutt-pro 3.4.0, gutt-developer 0.3.1. gutt-mentor, gutt-product and gutt-vaults
+keep their versions.
+
 ### Changed
 
 - **`memory-search` reads the source behind detail answers.** Rule 4 is now "summaries to
@@ -11,6 +16,9 @@
   the question and prefer the newest source when results disagree. Rung 2 gains an anchored,
   paged procedure for set questions, and citations come from the episode's
   `source_description`.
+- **Skills that cite the reading rule use its new name.** `memory-retrieval` (gutt-pro) and
+  gutt-developer's `bug-investigation`, `pr-re-review` and `ticket-research` now point to
+  "summary-then-source" reads instead of "summary-first".
 
 ## [3.3.0] - 2026-11-26
 
