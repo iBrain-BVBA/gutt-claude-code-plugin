@@ -188,9 +188,9 @@ and picks a side. Rule 9 guards against both.
 
 Run it in the other direction when the question starts from the work — "why
 doesn't X do Y?", "is Y planned?". The item's scope answers what it does; then
-search for decisions about the same capability (its name with decided,
-roadmap, next release, production version) and compare as above. An exclusion
-in a ticket is half the answer while a decision asks for the opposite.
+search for decisions about the same capability (its name with decided, agreed,
+planned or required) and compare as above. An exclusion in a ticket is half the
+answer while a decision asks for the opposite.
 
 **When they disagree, escalate — don't arbitrate.** Work that moves after a
 decision — created, scheduled, assigned, handed to a team, progressed or
