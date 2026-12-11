@@ -52,14 +52,17 @@ fast as possible **when it exists**, and to say so plainly when it doesn't.
    onto look-alike keys. One pair per identifier, first, and in addition to the
    phrasings — never instead of them. A list of items is not one question: a
    skill working through a slice says which of its keys get a pair, and when.
-8. **Every part, newest source.** Split a question into its asks and stop only
-   when each is answered or shown absent; one answered part is not a finished
-   search. When results disagree, or an ask is about a status, a version or
-   what is current, prefer the newest source: compare `valid_at` /
-   `reference_time` and the episode's own date, and treat an older fact or a
-   node summary as superseded when something newer contradicts it. One item
-   can have two nodes (a bare key and a titled one); the identifier pair
-   returns both.
+8. **Every part, current source.** Split a question into its asks and stop
+   only when each is answered or shown absent; one answered part is not a
+   finished search. When an ask is about the current state of one item — its
+   status, version or a setting — and versions of the same page or ticket
+   disagree, the newest version wins: compare `valid_at` / `reference_time`
+   and the episode's own date, and treat the older fact or a node summary as
+   superseded. An ask about an earlier date takes the version valid then.
+   When different sources disagree on a decision or guidance, recency alone
+   does not settle it: name both and hand the pair to `conflict-adjudication`,
+   which weighs standing as well as timing. One item can have two nodes (a
+   bare key and a titled one); the identifier pair returns both.
    When an ask names a kind of source — what the documentation says, what a
    ticket concluded, what a meeting decided — answer it from an episode of
    that kind; each episode's `source_description` says what it came from
@@ -159,8 +162,12 @@ The three summary surfaces — read these first, to find where the answer is:
 
 Then read the source for any detail answer (rule 4). The targeted read is
 `get_episode(id=…)` on an id from a fact's `episodes` list: one body, the one that
-produced the fact. When a fact lists several episodes, take the newest, since
-the older ones are often earlier versions of the same page or ticket. The list
+produced the fact. When a fact lists several episodes, they may be versions of
+one page or ticket, or different sources backing the same fact. Pick the ones
+that match the question's source and time range; among versions of one source,
+read the newest first, or the one valid at the date asked about. If it lacks the
+detail, open another supporting episode: an older or different source may hold
+the reason or condition a newer one only repeats. The list
 endpoints (`get_episodes`, `get_episodes_for_entity`) return the **full body
 of every item**, so page small (`last_n`) and call them **last**. Cite what the
 episode's `source_description` names (page id or title, issue key), not

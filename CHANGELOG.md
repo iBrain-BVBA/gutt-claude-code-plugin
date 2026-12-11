@@ -12,12 +12,18 @@ keep their versions.
 - **`memory-search` reads the source behind detail answers.** Rule 4 is now "summaries to
   find, sources to answer": when the answer is a version, date, status, reason, condition,
   list or setting, the skill opens the episode behind the best two or three facts
-  (`get_episode`) and answers from its text. New rule 8 makes a search cover every part of
-  the question and prefer the newest source when results disagree. When a part of the
-  question names a kind of source (the documentation, a ticket, a meeting), rule 8 also has
-  the skill answer it from an episode of that kind, and say so when that source could not be
-  reached. Rung 2 gains an anchored, paged procedure for set questions, and citations come
-  from the episode's `source_description`.
+  (`get_episode`) and answers from its text, choosing among a fact's episodes by the
+  question's source and time range. New rule 8 makes a search cover every part of the
+  question. When versions of one page or ticket disagree about an item's current state, the
+  newest version wins. When different sources disagree on a decision, the pair goes to
+  `conflict-adjudication` rather than being settled by recency. When a part of the question
+  names a kind of source (the documentation, a ticket, a meeting), rule 8 also has the skill
+  answer it from an episode of that kind, and say so when that source could not be reached.
+  Rung 2 gains an anchored, paged procedure for set questions, and citations come from the
+  episode's `source_description`.
+- **The `gutt-pro-memory` agent reads sources the same way.** It no longer limits full
+  episode reads to quotations: a detail answer comes from the episode behind the facts, per
+  `memory-search` rule 4, and episode citations name the page or issue they came from.
 - **Skills that cite the reading rule use its new name.** `memory-retrieval` (gutt-pro) and
   gutt-developer's `bug-investigation`, `pr-re-review` and `ticket-research` now point to
   "summary-then-source" reads instead of "summary-first".
