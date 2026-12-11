@@ -183,8 +183,10 @@ and picks a side. Rule 9 guards against both.
 4. **Report each term** as _covered_ (quote the scope that carries it),
    _missing_ (no item carries it — say "not tracked" and which searches showed
    that), or _contradicted_ (quote both wordings). A page or plan that still
-   states what the decision replaced is contradicted too: call it out of date.
-   Never count a term as covered because the topics match.
+   states what the decision replaced is contradicted too. Call it out of date
+   only when that wording predates the decision; wording written after it is
+   later work that disagrees, handled as below, and when the history can't tell
+   which, say so. Never count a term as covered because the topics match.
 
 Run it in the other direction when the question starts from the work — "why
 doesn't X do Y?", "is Y planned?". The item's scope answers what it does; then
@@ -196,9 +198,11 @@ answer while a decision asks for the opposite.
 decision — created, scheduled, assigned, handed to a team, progressed or
 re-scoped — records that someone moved the work, not that the decision was
 reversed; and a decision does not make later work wrong on its own say-so.
-Neither date settles it. One side is current only when the record shows it:
-the later side comes from the decision's owner or someone with at least equal
-standing, or it names outright what it replaces. Otherwise the answer:
+Neither date settles it, and neither does a later item naming the decision it
+replaces: that shows the two collide, not that its author could overrule it.
+One side is current only when the record shows the later side comes from the
+decision's owner or someone with at least equal standing over that scope.
+Otherwise the answer:
 
 - reports both sides with their dates, authors and cited records;
 - says the records conflict and neither is final yet — it presents neither side

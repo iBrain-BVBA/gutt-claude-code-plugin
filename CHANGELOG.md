@@ -22,13 +22,16 @@ their versions.
   the work moved, not that the decision was reversed. When the two disagree, the answer
   reports both sides with dates and authors, says neither is final, names who decides and
   what to put in front of them, and does not declare a winner on recency or on the
-  decision's say-so. One side is current only when the record shows it, for example a later
-  change from the decision's owner or one that names what it replaces.
+  decision's say-so. One side is current only when the record shows the later side comes
+  from the decision's owner or someone with at least equal standing; a later item naming the
+  decision it replaces shows a collision, not authority. A page is called out of date only
+  when its wording predates the decision.
 - **`conflict-adjudication` accepts a work-item side.** Its timing and author come from the
   change that put the item at odds with the decision, and moving or assigning work counts as
   authority over the work's flow, not over the decided scope. Timing alone no longer
   supersedes a decision when the later side's standing cannot be shown, and an `escalate`
-  verdict now hands back a decider.
+  verdict now hands back a decider. A work item passes the reality check for its own scope
+  and is cited by its tracker key when the graph doesn't hold it.
 
 ## [3.4.0] - 2026-12-11
 

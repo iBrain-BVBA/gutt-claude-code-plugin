@@ -73,9 +73,9 @@ skill is about knowing when it is good enough to act on.
      Judge by the traces it left, not by how long it lasted — a call meant from
      the outset to cover one task or one sprint was still settled, for exactly
      that reach. A work item that was scheduled, assigned, handed to a team or
-     progressed is settled for what it records — that the work is moving — and
-     no further: it is not by itself a position on the decision it runs
-     against.
+     progressed is settled for its own scope, so a decision paired with it
+     passes this check. Whether whoever moved it had standing over the
+     decision is rung 2's question, not this one.
 
    For a **candidate** side there is no stored source to trace — judge the same
    three checks on the assertion itself: settled only if a position is being
@@ -283,15 +283,18 @@ so the evidence has to stand on its own:
 - **verdict** — exactly one of `supersede`, `coexist`, `escalate`,
   `no adjudication`. The first three are the rubric's; `no adjudication` is the
   reality gate's exit and never comes from the rubric at all
-- **pair** — both memories by readable node id, with a one-line statement of
-  what each claims; a not-yet-written side is cited as `candidate (unwritten)`
-  in place of an id, with the same one-line claim
+- **pair** — both sides, each with a one-line statement of what it claims: a
+  stored memory by readable node id; a not-yet-written side as
+  `candidate (unwritten)`; a work item read from the tracker by its key or
+  link, plus its node id when the graph holds one
 - **for `supersede`** — which one is superseded and which replaces it, plus the
-  superseded side's **episode** ids, so the approved correction can chain to them
-  without re-running your search. Where the losing memory bundles several claims
-  and only one is contested, say so: name the claim that falls, and state that
-  the rest stand unadjudicated so nobody retires the whole memory over one line
-  of it
+  superseded side's **episode** ids when it is a stored memory, so the approved
+  correction can chain to them without re-running your search. A work item the
+  graph doesn't hold has none: name the item and the change it needs, which is
+  made in the tracker, not in memory. Where the losing memory bundles several
+  claims and only one is contested, say so: name the claim that falls, and state
+  that the rest stand unadjudicated so nobody retires the whole memory over one
+  line of it
 - **for `coexist`** — why there is no collision: a conflict that never existed,
   or one already settled elsewhere; and where the narrower side is a local
   variation, that it was judged a deliberate exception rather than a correction
@@ -299,8 +302,9 @@ so the evidence has to stand on its own:
   off shared sources; which of rule 4's three checks it failed; and the source
   that shows it. This stands in for **reasoning**, since no rung ran
 - **reasoning** — which rung decided it, and which signals pointed where
-- **evidence** — every fact leaned on, cited: nodes by readable id, edges and
-  sources by their own ids, with dates on anything time-sensitive
+- **evidence** — every fact leaned on, cited: nodes by readable id, tracker
+  items by key, edges and sources by their own ids, with dates on anything
+  time-sensitive
 - **gaps** — what was missing, unverifiable, or contradictory. Required on
   `escalate`, and worth stating on the rest
 - **decider** — required on `escalate`: who should settle it, being the person
