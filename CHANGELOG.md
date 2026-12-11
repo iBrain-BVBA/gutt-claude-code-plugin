@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-## [3.4.0] - 2026-12-10
+## [3.4.0] - 2026-12-11
 
 Plugin versions: gutt-pro 3.4.0, gutt-developer 0.3.1. gutt-mentor, gutt-product and gutt-vaults
 keep their versions.
@@ -13,12 +13,22 @@ keep their versions.
   find, sources to answer": when the answer is a version, date, status, reason, condition,
   list or setting, the skill opens the episode behind the best two or three facts
   (`get_episode`) and answers from its text. New rule 8 makes a search cover every part of
-  the question and prefer the newest source when results disagree. Rung 2 gains an anchored,
-  paged procedure for set questions, and citations come from the episode's
-  `source_description`.
+  the question and prefer the newest source when results disagree. When a part of the
+  question names a kind of source (the documentation, a ticket, a meeting), rule 8 also has
+  the skill answer it from an episode of that kind, and say so when that source could not be
+  reached. Rung 2 gains an anchored, paged procedure for set questions, and citations come
+  from the episode's `source_description`.
 - **Skills that cite the reading rule use its new name.** `memory-retrieval` (gutt-pro) and
   gutt-developer's `bug-investigation`, `pr-re-review` and `ticket-research` now point to
   "summary-then-source" reads instead of "summary-first".
+
+### Fixed
+
+- **`memory-search` names the episode tools' parameters correctly.** The skill told agents to
+  page the episode list tools with `limit`; their parameter is `last_n`, and an agent that
+  followed the text got an "unexpected keyword argument" error. `get_episode` is now shown
+  with its `id` argument, and `references/tools.md` no longer calls it "cite only", which
+  contradicted rule 4.
 
 ## [3.3.0] - 2026-11-26
 

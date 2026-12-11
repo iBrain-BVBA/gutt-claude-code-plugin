@@ -39,7 +39,7 @@ fast as possible **when it exists**, and to say so plainly when it doesn't.
    `episodes`) and answer from its text. Extraction drops detail, especially
    table cells and notes; the episode is the record.
 5. **Count caps, not truncation.** No `summary_only` / `max_chars` parameter
-   exists — bound context with `max_nodes` / `max_facts` / `limit` and by
+   exists — bound context with `max_nodes` / `max_facts` / `last_n` and by
    choosing summary-shaped tools. Never invent a truncation flag.
 6. **Bare tool names.** Call `search_memory_nodes` etc. by bare name; the
    `mcp__…__` prefix varies per install — use whatever your tool list surfaces.
@@ -60,6 +60,17 @@ fast as possible **when it exists**, and to say so plainly when it doesn't.
    node summary as superseded when something newer contradicts it. One item
    can have two nodes (a bare key and a titled one); the identifier pair
    returns both.
+   When an ask names a kind of source — what the documentation says, what a
+   ticket concluded, what a meeting decided — answer it from an episode of
+   that kind; each episode's `source_description` says what it came from
+   (a document, an issue, a meeting). Ticket discussions often paraphrase the
+   documentation, so a ticket is not a substitute for it. If no episode in
+   hand is of the named kind: search again in that source's own vocabulary
+   (its likely title, the screen, feature or setting names) and open the
+   episodes behind those facts; then try `get_episodes_for_entity` on the most
+   specific node the ask is about (`last_n` 5) and keep the episodes of that
+   kind. Still none → say that source was not reached, and only then answer
+   from another kind, labelled as such.
 
 ## When to use
 
@@ -147,11 +158,11 @@ The three summary surfaces — read these first, to find where the answer is:
 - **result `title`** — from the OpenAI-compatible `search`, when present.
 
 Then read the source for any detail answer (rule 4). The targeted read is
-`get_episode` on an id from a fact's `episodes` list: one body, the one that
+`get_episode(id=…)` on an id from a fact's `episodes` list: one body, the one that
 produced the fact. When a fact lists several episodes, take the newest, since
 the older ones are often earlier versions of the same page or ticket. The list
 endpoints (`get_episodes`, `get_episodes_for_entity`) return the **full body
-of every item**, so page small (`limit`) and call them **last**. Cite what the
+of every item**, so page small (`last_n`) and call them **last**. Cite what the
 episode's `source_description` names (page id or title, issue key), not
 internal node or fact ids. There is no server-side episode-summary retrieval;
 the two-step read is a reading discipline, not a tool flag.
