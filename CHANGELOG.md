@@ -2,6 +2,34 @@
 
 ## [Unreleased]
 
+## [3.5.0] - 2026-12-11
+
+Plugin versions: gutt-pro 3.5.0. gutt-developer, gutt-mentor, gutt-product and gutt-vaults keep
+their versions.
+
+### Changed
+
+- **`memory-search` checks decisions against the work.** New rule 9 and a "Decisions against
+  the work" section apply when a question sets a recorded decision beside the work meant to
+  carry it out: does the work match what was decided, which one holds, why doesn't X do Y,
+  is X planned. The skill splits each decision into its terms, finds the item that carries
+  it, reads that item's current scope from the source (acceptance criteria, target release,
+  status) and reports each term as covered, missing ("not tracked") or contradicted,
+  including pages that still state what a decision replaced. When the question starts from
+  the work, it also searches for decisions about the same capability.
+- **Conflicts between a decision and later work are escalated, not arbitrated.** Work that
+  moves after a decision (assigned, handed to a team, progressed, re-scoped) records that
+  the work moved, not that the decision was reversed. When the two disagree, the answer
+  reports both sides with dates and authors, says neither is final, names who decides and
+  what to put in front of them, and does not declare a winner on recency or on the
+  decision's say-so. One side is current only when the record shows it, for example a later
+  change from the decision's owner or one that names what it replaces.
+- **`conflict-adjudication` accepts a work-item side.** Its timing and author come from the
+  change that put the item at odds with the decision, and moving or assigning work counts as
+  authority over the work's flow, not over the decided scope. Timing alone no longer
+  supersedes a decision when the later side's standing cannot be shown, and an `escalate`
+  verdict now hands back a decider.
+
 ## [3.4.0] - 2026-12-11
 
 Plugin versions: gutt-pro 3.4.0, gutt-developer 0.3.1. gutt-mentor, gutt-product and gutt-vaults
