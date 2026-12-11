@@ -181,12 +181,14 @@ and picks a side. Rule 9 guards against both.
    acceptance criteria, fix version, status and its latest changes. Use the
    tracker itself when one is connected; otherwise the item's newest episode.
 4. **Report each term** as _covered_ (quote the scope that carries it),
-   _missing_ (no item carries it — say "not tracked" and which searches showed
-   that), or _contradicted_ (quote both wordings). A page or plan that still
-   states what the decision replaced is contradicted too. Call it out of date
-   only when that wording predates the decision; wording written after it is
-   later work that disagrees, handled as below, and when the history can't tell
-   which, say so. Never count a term as covered because the topics match.
+   _missing_ (no item found — say which searches showed that, and call it "not
+   tracked" only when the tracker itself was searched; from memory alone it is
+   "not found in memory"), or _contradicted_ (quote both wordings). A page or
+   plan that still states what the decision replaced is contradicted too. Call
+   it out of date only when that wording predates the decision; wording written
+   after it is later work that disagrees, handled as below, and when the history
+   can't tell which, say so. Never count a term as covered because the topics
+   match.
 
 Run it in the other direction when the question starts from the work — "why
 doesn't X do Y?", "is Y planned?". The item's scope answers what it does; then

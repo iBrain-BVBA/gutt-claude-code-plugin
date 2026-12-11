@@ -226,10 +226,11 @@ evidence differs every time.
    correcting source names outright what it overrides, that naming outranks a
    narrower reading you reconstruct yourself.
 
-   A decision that requires or excludes something, and work that schedules,
-   progresses or leaves it out, collide on the same scope — unless the record
-   puts the work outside the decision's reach (a spike the decision allowed, a
-   different product or release).
+   A decision that requires something and work that leaves it out collide on
+   the same scope, and so do a decision that excludes something and work that
+   schedules or progresses it — unless the record puts the work outside the
+   decision's reach (a spike the decision allowed, a different product or
+   release). Work that does what the decision says doesn't collide with it.
 
 2. **Then weigh standing and timing together.** Hold both: who had the standing
    to make this call, and which came later.
@@ -288,13 +289,13 @@ so the evidence has to stand on its own:
   `candidate (unwritten)`; a work item read from the tracker by its key or
   link, plus its node id when the graph holds one
 - **for `supersede`** — which one is superseded and which replaces it, plus the
-  superseded side's **episode** ids when it is a stored memory, so the approved
-  correction can chain to them without re-running your search. A work item the
-  graph doesn't hold has none: name the item and the change it needs, which is
-  made in the tracker, not in memory. Where the losing memory bundles several
-  claims and only one is contested, say so: name the claim that falls, and state
-  that the rest stand unadjudicated so nobody retires the whole memory over one
-  line of it
+  superseded side's **episode** ids when memory holds it, so the approved
+  correction can chain to them without re-running your search. When the
+  superseded side is a work item, also name the change the item needs: that
+  correction is made in the tracker, whether or not memory holds a copy of the
+  item. Where the losing memory bundles several claims and only one is
+  contested, say so: name the claim that falls, and state that the rest stand
+  unadjudicated so nobody retires the whole memory over one line of it
 - **for `coexist`** — why there is no collision: a conflict that never existed,
   or one already settled elsewhere; and where the narrower side is a local
   variation, that it was judged a deliberate exception rather than a correction

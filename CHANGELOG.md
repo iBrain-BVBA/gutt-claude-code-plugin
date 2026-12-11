@@ -14,8 +14,9 @@ their versions.
   carry it out: does the work match what was decided, which one holds, why doesn't X do Y,
   is X planned. The skill splits each decision into its terms, finds the item that carries
   it, reads that item's current scope from the source (acceptance criteria, target release,
-  status) and reports each term as covered, missing ("not tracked") or contradicted,
-  including pages that still state what a decision replaced. When the question starts from
+  status) and reports each term as covered, missing or contradicted, including pages that
+  still state what a decision replaced. "Not tracked" is said only after searching the
+  tracker itself. When the question starts from
   the work, it also searches for decisions about the same capability.
 - **Conflicts between a decision and later work are escalated, not arbitrated.** Work that
   moves after a decision (assigned, handed to a team, progressed, re-scoped) records that
@@ -30,8 +31,10 @@ their versions.
   change that put the item at odds with the decision, and moving or assigning work counts as
   authority over the work's flow, not over the decided scope. Timing alone no longer
   supersedes a decision when the later side's standing cannot be shown, and an `escalate`
-  verdict now hands back a decider. A work item passes the reality check for its own scope
-  and is cited by its tracker key when the graph doesn't hold it.
+  verdict now hands back a decider. A work item passes the reality check for its own scope,
+  is cited by its tracker key when the graph doesn't hold it, and a superseded one gets the
+  tracker change it needs. Only work that omits a required term or carries an excluded one
+  collides with a decision.
 
 ## [3.4.0] - 2026-12-11
 
