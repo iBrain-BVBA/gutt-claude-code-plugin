@@ -306,7 +306,7 @@ findings are never captured.
 
 ## References
 
-- Search ladder, relevance gate, summary-first reads: `memory-search` (gutt-pro).
+- Search ladder, relevance gate, summary-then-source reads: `memory-search` (gutt-pro).
 - Relationship walking and edge-currency checks: `graph-traversal`.
 - Classification, dedup, and the trust-tier gate for the capture: `memory-capture`.
 - Named-workflow registration, legacy identity continuity, and `agent_id`

@@ -138,12 +138,12 @@ search.
 
 ## Episodes (full bodies — use late)
 
-| tool                    | tier | notes                                                               |
-| ----------------------- | ---- | ------------------------------------------------------------------- |
-| get_episode             | v1.0 | single episode, full body — high token cost; cite only              |
-| get_episodes            | v1.0 | offset-paginated, chronological (not relevance), full bodies        |
-| get_episodes_for_entity | v2.0 | offset-paginated, `last_n=10`                                       |
-| fetch                   | v3.0 | `(objectIds: list\|str, max 50)` — mixed nodes/edges/episodes by id |
+| tool                    | tier | notes                                                                           |
+| ----------------------- | ---- | ------------------------------------------------------------------------------- |
+| get_episode             | v1.0 | `(id)` — single episode, full body; the source read for detail answers (rule 4) |
+| get_episodes            | v1.0 | offset-paginated, chronological (not relevance), full bodies                    |
+| get_episodes_for_entity | v2.0 | offset-paginated, `last_n=10`                                                   |
+| fetch                   | v3.0 | `(objectIds: list\|str, max 50)` — mixed nodes/edges/episodes by id             |
 
 ## Known defects and misleading failures
 
@@ -181,4 +181,4 @@ search.
 
 No tool accepts `summary_only`, `max_chars`, `char_limit`, or similar. Manage
 context only via item-count caps (`max_nodes` / `max_facts` / `max_results` /
-`limit`) and by preferring summary-shaped outputs over episode bodies.
+`last_n` / `limit`) and by preferring summary-shaped outputs over episode bodies.

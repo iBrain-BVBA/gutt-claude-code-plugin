@@ -6,7 +6,7 @@ description: "Deprecated alias for the memory-search skill. Superseded during th
 # Memory Retrieval (deprecated → use `memory-search`)
 
 This skill has been superseded by **`memory-search`**, which teaches the
-shallow-first ladder, summary-first reading, and token discipline for the gutt
+shallow-first ladder, summary-then-source reading, and token discipline for the gutt
 knowledge graph (GP-856).
 
 The trigger phrases that used to auto-fire this skill now belong to

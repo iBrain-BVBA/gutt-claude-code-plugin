@@ -27,12 +27,19 @@ fast as possible **when it exists**, and to say so plainly when it doesn't.
    and cannot stand in for a pair that came back empty — report that as its own
    finding, never with the near-miss keys a phrasing returned — and a pair with
    `has_more` is paged, because the route matches a term rather than ranking by
-   meaning.
-4. **Summary-first.** Read summaries (node `summary`, lesson `summary`, `search`
-   `title`) before fetching any full episode body. Full bodies only to cite or
-   recover a crucial missing detail.
+   meaning. A set question (rung 2, "Sets") is paged too, while pages stay on
+   target.
+4. **Summaries to find, sources to answer.** Node summaries, fact text and
+   titles are compressed, merged across sources and sometimes stale: use them
+   to locate the answer and to answer orientation questions ("what do we know
+   about X", "who owns Y"). When the answer is a specific detail from a
+   document, ticket or meeting — a version, date, status, reason, condition,
+   list, setting or exact wording — open the source episode behind the best
+   two or three matching facts (`get_episode` on ids from the fact's
+   `episodes`) and answer from its text. Extraction drops detail, especially
+   table cells and notes; the episode is the record.
 5. **Count caps, not truncation.** No `summary_only` / `max_chars` parameter
-   exists — bound context with `max_nodes` / `max_facts` / `limit` and by
+   exists — bound context with `max_nodes` / `max_facts` / `last_n` and by
    choosing summary-shaped tools. Never invent a truncation flag.
 6. **Bare tool names.** Call `search_memory_nodes` etc. by bare name; the
    `mcp__…__` prefix varies per install — use whatever your tool list surfaces.
@@ -45,6 +52,28 @@ fast as possible **when it exists**, and to say so plainly when it doesn't.
    onto look-alike keys. One pair per identifier, first, and in addition to the
    phrasings — never instead of them. A list of items is not one question: a
    skill working through a slice says which of its keys get a pair, and when.
+8. **Every part, current source.** Split a question into its asks and stop
+   only when each is answered or shown absent; one answered part is not a
+   finished search. When an ask is about the current state of one item — its
+   status, version or a setting — and versions of the same page or ticket
+   disagree, the newest version wins: compare `valid_at` / `reference_time`
+   and the episode's own date, and treat the older fact or a node summary as
+   superseded. An ask about an earlier date takes the version valid then.
+   When different sources disagree on a decision or guidance, recency alone
+   does not settle it: name both and hand the pair to `conflict-adjudication`,
+   which weighs standing as well as timing. One item can have two nodes (a
+   bare key and a titled one); the identifier pair returns both.
+   When an ask names a kind of source — what the documentation says, what a
+   ticket concluded, what a meeting decided — answer it from an episode of
+   that kind; each episode's `source_description` says what it came from
+   (a document, an issue, a meeting). Ticket discussions often paraphrase the
+   documentation, so a ticket is not a substitute for it. If no episode in
+   hand is of the named kind: search again in that source's own vocabulary
+   (its likely title, the screen, feature or setting names) and open the
+   episodes behind those facts; then try `get_episodes_for_entity` on the most
+   specific node the ask is about (`last_n` 5) and keep the episodes of that
+   kind. Still none → say that source was not reached, and only then answer
+   from another kind, labelled as such.
 
 ## When to use
 
@@ -73,12 +102,17 @@ key match, are in the tool reference.
    and specific claims ("why / who decided / what's linked"). Most real
    questions need **both** — facts frequently carry the actual answer and rank
    it higher than the entity summary does.
-2. **Judge the results against the question.** If the top few clearly answer it
-   → stop and answer. This is the common, cheap case.
-3. **If weak** (nothing clearly on-topic) → **reformulate** — different wording,
-   synonyms, a more specific angle — and re-run nodes+facts. Repeat at most
-   twice; stop as soon as a rephrase adds nothing new. Accumulate across
-   phrasings; the best phrasing is often not the first.
+2. **Judge the results against the question.** If the top few clearly answer
+   every part (rule 8) → answer. For a detail answer, first read the source
+   episode behind the facts you will rely on (rule 4) — usually one or two
+   `get_episode` calls. This is the common, cheap case.
+3. **If weak, or a part is still open** → **reformulate** — different wording,
+   synonyms, a more specific angle, one query per open part — and re-run
+   nodes+facts. Identifiers the first pass surfaced (ticket keys, version
+   numbers, component or object codes) get their own pair (rule 7): they reach
+   what a phrasing cannot. Repeat at most twice; stop as soon as a rephrase
+   adds nothing new. Accumulate across phrasings; the best phrasing is often
+   not the first.
 4. **Relevance gate before answering:** cite only genuinely on-topic results.
    If after reformulating nothing fits, report "no relevant memory found"
    rather than stretching a distractor into an answer.
@@ -99,6 +133,14 @@ hidden), then refine:
   current-valid is the default; `include_invalidated=true` only for history.
 - To scope facts to a person/agent, pivot via `center_node_id` from an
   already-scoped node (`search_memory_facts` has no `agent_id`).
+- **Sets** ("which / all / how many X in a component, release, status or
+  period"): semantic search ranks look-alikes, so anchor instead. Find the node
+  that defines the set (the component, release or status), then run
+  `search_memory_facts(edge_type=<TYPE>, center_node_id=<anchor>, max_facts≈20)`
+  — `get_schema` names the types, e.g. a component via `AFFECTS`, a release via
+  `PART_OF`, a status via `HAS_STATUS` — and page with `offset` while results
+  stay on target. Check each candidate with its identifier pair. There is no
+  field filter, so say when the set may be incomplete.
 
 ### Rung 3 — deep traversal (hand off)
 
@@ -108,9 +150,9 @@ do not inline traversal here. Those nav tools
 are **unbounded** (no pagination, no validity filter) — one more reason to let
 that skill own them.
 
-## Summary-first discipline
+## Summaries and sources
 
-The three summary surfaces — read these before any episode body:
+The three summary surfaces — read these first, to find where the answer is:
 
 - **node `summary`** — from `search_memory_nodes`.
 - **lesson `summary` / `context_summary`** — from `fetch_lessons_learned`
@@ -118,11 +160,19 @@ The three summary surfaces — read these before any episode body:
   dependable field).
 - **result `title`** — from the OpenAI-compatible `search`, when present.
 
-Full episode bodies (`get_episode`, `get_episodes`, `get_episodes_for_entity`)
-only to quote verbatim or recover a crucial detail. These list endpoints return
-the **full body of every item**, so page small (`limit`) and call them **last**.
-There is no server-side episode-summary retrieval — summary-first is a
-reading discipline, not a tool flag.
+Then read the source for any detail answer (rule 4). The targeted read is
+`get_episode(id=…)` on an id from a fact's `episodes` list: one body, the one that
+produced the fact. When a fact lists several episodes, they may be versions of
+one page or ticket, or different sources backing the same fact. Pick the ones
+that match the question's source and time range; among versions of one source,
+read the newest first, or the one valid at the date asked about. If it lacks the
+detail, open another supporting episode: an older or different source may hold
+the reason or condition a newer one only repeats. The list
+endpoints (`get_episodes`, `get_episodes_for_entity`) return the **full body
+of every item**, so page small (`last_n`) and call them **last**. Cite what the
+episode's `source_description` names (page id or title, issue key), not
+internal node or fact ids. There is no server-side episode-summary retrieval;
+the two-step read is a reading discipline, not a tool flag.
 
 ## Degradation
 

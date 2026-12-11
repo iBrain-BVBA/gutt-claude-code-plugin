@@ -257,7 +257,7 @@ hypothesis merely because it appeared in the brief.
 
 ## References
 
-- Search ladder, relevance gate, summary-first reads: `memory-search`
+- Search ladder, relevance gate, summary-then-source reads: `memory-search`
   (gutt-pro) — its `references/tools.md` holds the per-tool contracts.
 - Relationship walking and edge-currency checks: `graph-traversal`.
 - Durable captures out of an investigation: `memory-capture` and its tier gate.

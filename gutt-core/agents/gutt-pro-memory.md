@@ -48,7 +48,7 @@ further hops only re-confirm what you hold. An unnecessary hop is a failure, not
 thoroughness.
 
 **State the depth you used** in one line, so the caller knows whether the answer
-came from summaries or from a walked chain.
+came from summaries, from source episodes, or from a walked chain.
 
 ## Citations
 
@@ -56,10 +56,14 @@ Every claim carries its source id:
 
 - Nodes — the readable id (`alias:Label:slug`) where one exists.
 - Edges and episodes — their UUIDs. Never invent a readable id for an edge.
+  For an episode, also give the page or issue its `source_description` names.
 - Give the entity type alongside the id, and the date for anything time-sensitive.
 
-Fetch a full episode body only to quote it, or to recover a detail the summaries
-don't carry — cite from summaries otherwise.
+Read source episodes as `memory-search` rule 4 sets out: summaries locate the
+answer, and a detail answer — a version, date, status, reason, condition, list or
+setting — comes from the episode behind the facts, even when a summary already
+seems to state it, since summaries go stale. An orientation answer can stand on
+summaries.
 
 Say plainly when two sources disagree, or when a duplicate node meant one id held
 only part of the picture. Report **"no relevant memory found"** rather than
