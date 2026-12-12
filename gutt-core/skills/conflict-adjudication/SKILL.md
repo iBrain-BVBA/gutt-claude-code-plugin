@@ -1,6 +1,6 @@
 ---
 name: conflict-adjudication
-description: "Work out what to do when two memories disagree — both stored, or one stored and one about to be written. Given one specific pair, gather the evidence — who asserted each, what standing that carries, whether the two even apply to the same thing — then recommend exactly one of supersede, coexist, or escalate, or report that the pair doesn't qualify, with the evidence cited. Read-only: it never rewrites or removes memory. Triggers on: these two memories disagree, which decision wins, conflicting decisions, contradicting lessons, does the old decision still beat the new one, supersede or keep both, which of these two has authority, resolve this conflict."
+description: "Work out what to do when two memories disagree — both stored, one stored and one about to be written, or a decision and the work meant to carry it out. Given one specific pair, gather the evidence — who asserted each, what standing that carries, whether the two even apply to the same thing — then recommend exactly one of supersede, coexist, or escalate, or report that the pair doesn't qualify, with the evidence cited. Read-only: it never rewrites or removes memory. Triggers on: these two memories disagree, which decision wins, conflicting decisions, contradicting lessons, does the old decision still beat the new one, supersede or keep both, which of these two has authority, resolve this conflict, which one holds, the ticket contradicts the decision."
 ---
 
 # Conflict Adjudication
@@ -20,6 +20,11 @@ pair arrives in one of two shapes: **two stored memories**, or **one stored
 memory and one candidate** — content not yet written, whether a claim being
 made live or a queued draft carrying its own provenance. A candidate is
 adjudicated like any other side; only where its evidence comes from differs.
+A side can also be **the state of a piece of work** — a ticket's scope, status,
+assignment or schedule, read from the tracker or from the item's newest
+episode — set against a decision it was meant to carry out, or one it runs
+against. That pair reaches this skill when someone asks whether the work
+matches the decision, or which of the two holds.
 
 The evidence is the organization itself: who or what asserted each memory, what
 standing that carries, and whether the two apply to the same thing. It is
@@ -67,7 +72,10 @@ skill is about knowing when it is good enough to act on.
      visibly acted on is a real position whatever tense it was recorded in.
      Judge by the traces it left, not by how long it lasted — a call meant from
      the outset to cover one task or one sprint was still settled, for exactly
-     that reach.
+     that reach. A work item that was scheduled, assigned, handed to a team or
+     progressed is settled for its own scope, so a decision paired with it
+     passes this check. Whether whoever moved it had standing over the
+     decision is rung 2's question, not this one.
 
    For a **candidate** side there is no stored source to trace — judge the same
    three checks on the assertion itself: settled only if a position is being
@@ -125,6 +133,17 @@ often simply now; its scope is what the assertion applies it to. Standing for
 that author is still gathered from the graph like anyone else's. Say in the
 output that one side is a candidate: its evidence is first-hand, but its claim
 carries no corroboration yet — under rule 6 it is exactly one source.
+
+**A work-item side is evidenced from the item's record.** Its scope is the
+item's description, acceptance criteria and target release. Its timing is the
+date of the change that put it at odds with the decision — created, re-scoped,
+scheduled, assigned or moved — from the change history, not the item's last
+update. Its author is whoever made that change, not the reporter by default.
+Standing is that person's, and only over what they changed: assigning, moving
+or progressing an item shows authority over the flow of the work, not over the
+scope the decision settled, unless the record shows the decision's owner
+signing it off. With no change history in reach, the author is unknown and
+standing is unavailable.
 
 **Standing is historical — who held it when the memory was asserted, not who
 holds it now.** Roles lapse, and a fact search returns only what is valid today,
@@ -207,6 +226,12 @@ evidence differs every time.
    correcting source names outright what it overrides, that naming outranks a
    narrower reading you reconstruct yourself.
 
+   A decision that requires something and work that leaves it out collide on
+   the same scope, and so do a decision that excludes something and work that
+   schedules or progresses it — unless the record puts the work outside the
+   decision's reach (a spike the decision allowed, a different product or
+   release). Work that does what the decision says doesn't collide with it.
+
 2. **Then weigh standing and timing together.** Hold both: who had the standing
    to make this call, and which came later.
    - **Pointing the same way** — the later memory also carries at least equal
@@ -220,7 +245,11 @@ evidence differs every time.
      standing was neutral rather than absent.
    - **One signal missing entirely, the other clear and well-corroborated** — it
      may carry the verdict alone. Say which one you leaned on, and that the
-     other was unavailable rather than weighed.
+     other was unavailable rather than weighed. Not when the missing signal is
+     the later side's standing against a decision: later work whose author's
+     standing over the decision can't be shown is the opposite-ways case —
+     **escalate** — and so is the reverse, an earlier decision being read as
+     settling work whose later author may have had the standing to change it.
 
 3. **Escalate on unreliable evidence — not merely thin evidence.** Absent
    evidence can be worked around, as rung 2's last case shows; evidence that is
@@ -255,15 +284,18 @@ so the evidence has to stand on its own:
 - **verdict** — exactly one of `supersede`, `coexist`, `escalate`,
   `no adjudication`. The first three are the rubric's; `no adjudication` is the
   reality gate's exit and never comes from the rubric at all
-- **pair** — both memories by readable node id, with a one-line statement of
-  what each claims; a not-yet-written side is cited as `candidate (unwritten)`
-  in place of an id, with the same one-line claim
+- **pair** — both sides, each with a one-line statement of what it claims: a
+  stored memory by readable node id; a not-yet-written side as
+  `candidate (unwritten)`; a work item read from the tracker by its key or
+  link, plus its node id when the graph holds one
 - **for `supersede`** — which one is superseded and which replaces it, plus the
-  superseded side's **episode** ids, so the approved correction can chain to them
-  without re-running your search. Where the losing memory bundles several claims
-  and only one is contested, say so: name the claim that falls, and state that
-  the rest stand unadjudicated so nobody retires the whole memory over one line
-  of it
+  superseded side's **episode** ids when memory holds it, so the approved
+  correction can chain to them without re-running your search. When the
+  superseded side is a work item, also name the change the item needs: that
+  correction is made in the tracker, whether or not memory holds a copy of the
+  item. Where the losing memory bundles several claims and only one is
+  contested, say so: name the claim that falls, and state that the rest stand
+  unadjudicated so nobody retires the whole memory over one line of it
 - **for `coexist`** — why there is no collision: a conflict that never existed,
   or one already settled elsewhere; and where the narrower side is a local
   variation, that it was judged a deliberate exception rather than a correction
@@ -271,13 +303,23 @@ so the evidence has to stand on its own:
   off shared sources; which of rule 4's three checks it failed; and the source
   that shows it. This stands in for **reasoning**, since no rung ran
 - **reasoning** — which rung decided it, and which signals pointed where
-- **evidence** — every fact leaned on, cited: nodes by readable id, edges and
-  sources by their own ids, with dates on anything time-sensitive
+- **evidence** — every fact leaned on, cited: nodes by readable id, tracker
+  items by key, edges and sources by their own ids, with dates on anything
+  time-sensitive
 - **gaps** — what was missing, unverifiable, or contradictory. Required on
   `escalate`, and worth stating on the rest
+- **decider** — required on `escalate`: who should settle it, being the person
+  or role with standing over the contested scope (usually the earlier
+  decision's owner), traced from the records, with the trace called
+  circumstantial where it is; and what to put in front of them
 
 Never present a verdict without its evidence — an unsupported recommendation is
 worse than an escalation.
+
+When the caller is answering a person's question — "which one holds?" — an
+`escalate` is rendered as both sides, the statement that neither is final yet,
+and the decider. It never opens with one side as the answer, however the
+evidence leans; the leaning goes in the reasoning, labelled as such.
 
 ## Degradation
 

@@ -74,6 +74,18 @@ fast as possible **when it exists**, and to say so plainly when it doesn't.
    specific node the ask is about (`last_n` 5) and keep the episodes of that
    kind. Still none → say that source was not reached, and only then answer
    from another kind, labelled as such.
+9. **Decisions against the work: compare, then escalate.** When a question
+   sets a recorded decision beside the work meant to carry it out — does the
+   work match what was decided, which one holds, why doesn't X do Y, is X
+   planned — finding both is not the answer; comparing them is. Check each
+   decision term by term against the current scope of the item that carries
+   it, read from the source, and report every term that is missing or
+   contradicted. When the question starts from the work, the work's scope is
+   only half the answer: search for decisions about that capability before
+   answering, and compare the same way. Where a decision and later work
+   disagree, report both sides and name who decides; never declare a winner
+   on recency, or on the decision's say-so. The procedure is in "Decisions
+   against the work".
 
 ## When to use
 
@@ -149,6 +161,64 @@ walking edges — belong to the **`graph-traversal` skill**. Cross-reference it;
 do not inline traversal here. Those nav tools
 are **unbounded** (no pagination, no validity filter) — one more reason to let
 that skill own them.
+
+## Decisions against the work
+
+A decision says what should happen; a ticket, release plan or page says what is
+being done. Questions that set the two side by side fail in two ways: the answer
+pairs them by topic and never compares their terms, or it finds a disagreement
+and picks a side. Rule 9 guards against both.
+
+**Check scope, term by term.** For each decision in play:
+
+1. **Split it into terms** — each capability it requires or excludes, the
+   release or date, the licence or packaging, the platform or owner it names.
+2. **Find the item that carries it.** Search the decision's own nouns (the
+   feature, product or release it names) and run the identifier pair (rule 7)
+   on every key the decision or its facts mention. An item that shares the
+   topic is a candidate, not yet a match.
+3. **Read the item's current scope from the source** (rule 4): description and
+   acceptance criteria, fix version, status and its latest changes. Use the
+   tracker itself when one is connected; otherwise the item's newest episode.
+4. **Report each term** as _covered_ (quote the scope that carries it),
+   _missing_ (no item found — say which searches showed that, and call it "not
+   tracked" only when the tracker itself was searched; from memory alone it is
+   "not found in memory"), or _contradicted_ (quote both wordings). A page or
+   plan that still states what the decision replaced is contradicted too. Call
+   it out of date only when that wording predates the decision; wording written
+   after it is later work that disagrees, handled as below, and when the history
+   can't tell which, say so. Never count a term as covered because the topics
+   match.
+
+Run it in the other direction when the question starts from the work — "why
+doesn't X do Y?", "is Y planned?". The item's scope answers what it does; then
+search for decisions about the same capability (its name with decided, agreed,
+planned or required) and compare as above. An exclusion in a ticket is half the
+answer while a decision asks for the opposite.
+
+**When they disagree, escalate — don't arbitrate.** Work that moves after a
+decision — created, scheduled, assigned, handed to a team, progressed or
+re-scoped — records that someone moved the work, not that the decision was
+reversed; and a decision does not make later work wrong on its own say-so.
+Neither date settles it, and neither does a later item naming the decision it
+replaces: that shows the two collide, not that its author could overrule it.
+One side is current only when the record shows the later side comes from the
+decision's owner or someone with at least equal standing over that scope.
+Otherwise the answer:
+
+- reports both sides with their dates, authors and cited records;
+- says the records conflict and neither is final yet — it presents neither side
+  as the one in force, and neither as stale or as backlog noise;
+- names who decides — the decision's owner, or whoever holds standing over that
+  scope, traced from the records (say if the trace is circumstantial) — and
+  what to put in front of them;
+- says what follows until then (for example, commit to no one either way)
+  without presupposing the outcome.
+
+When the question asks which side holds, or what to do about the
+disagreement, hand the pair to `conflict-adjudication` for the standing check
+and answer from its verdict. When it only asks where decisions and work
+differ, report each mismatch as above without a full adjudication.
 
 ## Summaries and sources
 
